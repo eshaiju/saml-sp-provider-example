@@ -1,0 +1,9 @@
+<h1>Welcome</h1>
+<% if user_signed_in? %>
+  <p>Signed in as <%= current_user.email %></p>
+<%= link_to 'Logout', '/users/saml/sign_out', method: :delete %>
+
+<% else %>
+<%= link_to 'Login with SAML', new_user_saml_session_path %>
+  <!-- Note: depending on gem versions you may need: user_saml_omniauth_authorize_path or user_saml_omniauth_authorize_url -->
+<% end %>
